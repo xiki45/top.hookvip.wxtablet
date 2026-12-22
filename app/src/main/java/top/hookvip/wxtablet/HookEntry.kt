@@ -5,6 +5,7 @@ import com.highcapable.yukihookapi.hook.factory.configs
 import com.highcapable.yukihookapi.hook.factory.encase
 import com.highcapable.yukihookapi.hook.xposed.proxy.IYukiHookXposedInit
 import top.hookvip.wxtablet.entry.TabletHooker
+import top.hookvip.wxtablet.entry.TinkerHooker
 
 @InjectYukiHookWithXposed
 class HookEntry : IYukiHookXposedInit {
@@ -18,6 +19,7 @@ class HookEntry : IYukiHookXposedInit {
     }
 
     override fun onHook() = encase {
+        loadHooker(TinkerHooker)
         if (isFirstApplication) {
             loadHooker(TabletHooker)
         }
